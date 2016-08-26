@@ -40,7 +40,7 @@ probably a simple gradient of topic frequency would work -- large positive gradi
 > ## 8/26
 - socialbakers 파싱
     * 자체적으로 페이스북에서 원하는 기준으로 페이지 랭킹을 얻는 것은 힘들고 시간이 오래 걸릴 것이라고 생각함  
-    => 
+    => socialbakers라는 통계 및 솔루션 제공 사이트에서 무료로 볼 수 있는 페이스북 통계를 파싱하기로 함
     * 처음에는 git에 있는 소스로 가져다 쓰려고 하였지만 오래된 코드라서 현재의 웹 페이지에 맞지 않음 => 직접 웹을 뜯어봐야 함
     * https://www.socialbakers.com/statistics/facebook/pages/local/south-korea/sport/page-1-5/
     * 페이스북 통계 페이지의 로컬 팬, 한국에서 카테고리는 스포츠, 그리고 보이는 순위는 1-5
