@@ -45,6 +45,8 @@ probably a simple gradient of topic frequency would work -- large positive gradi
     * https://www.socialbakers.com/statistics/facebook/pages/local/south-korea/sport/page-1-5/
     * 페이스북 통계 페이지의 로컬 팬, 한국에서 카테고리는 스포츠, 그리고 보이는 순위는 1-5
     * 만약 TOP 100을 얻고 싶다면 맨 뒤의 url을 page-1-5, page-6-10 으로 두 번  얻어야 한다(한 번에 50개씩만 보임)
+- 페이스북 페이지 TOP 100에서 얻어야 할 정보는 페이지를 좋아요한 팬 수, 1주일 간 팬 변화량, 1달 간 팬 변화량임
+- 3가지 요소를 똑같이 취급하는 것이 아닌 1주일 간 팬 변화량, 1달 간 팬 변화량, 팬 수의 순으로 가중치를 부여함
 - facebook graph api
     * 최근 일주일 동안의 페이지에서 인기 댓글 얻기  
 `page_id/?fields=posts.since(1471577006){comments.limit(5){id,like_count},link}`
