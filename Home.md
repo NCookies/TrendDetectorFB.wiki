@@ -1,0 +1,50 @@
+# 작업일지
+
+## Description
+- 페이스북에서 인기가 많은 페이지의 포스트와 댓글에서 키워드를 파싱하여 최근 자주 사용되는 단어들을 알아낸다
+- 좋아요의 절대적인 수치가 아니라 최근 일주일 동안의 증가량에 따라서 표본을 정한다
+- 페이스북 전체가 아닌 자신의 계정을 기준으로 자주 보이는 키워드를 얻어낸다
+- 위의 데이터를 기반으로 사용자에 맞는 페이지를 추천해준다
+
+> ## 8/24
+- 첫 번째 기능을 만들 때 표본의 대상이 되는 페이지들은 좋아요 수가 절대적으로 많다고 선택되는 것이 아니라 최근 일주일 또는 일정 기간 동안 늘어난 좋아요 수를 기준으로 한다.
+- 트렌드 알고리즘 조사
+```
+v2-v1/t or dv/dt
+We can consider v1 to be initial likes/votes/count-of-comments per hour and v2 to be current "velocity" per hour in last 24 hours?
+This is more like a question than an answer, but seems it may just work. Any content with highest acceleration will be the trending topic...
+=========================================================================================================================
+ log-likelihood-ratios
+=========================================================================================================================
+probably a simple gradient of topic frequency would work -- large positive gradient = growing quickly in popularity.
+=========================================================================================================================
+1. Low-pass filter, or any other spectral analysis technique, and use the low frequencies to determine trend.
+2. Linear regression (time/value) to find "r" (the correlation between time and the value).
+3. Moving average of last "n" samples. If "n" is large enough this is my favorite as many times this is sufficient, and is very easy to code. It's a sort of approximation to #1 above.
+```
+
+***
+
+> ## 8/25
+- 키워드를 파싱할 때 포스트가 너무 많은 경우에는 좋아요가 많은 포스트와 인기 댓글을 대상으로 한다
+- 파싱할 요소는 글 제목, url, 태그, 본문, 인기 댓글 등이다
+- **socialbakers에서 얻어야 할 정보**  
+    1. 카테고리 별로 TOP 100의 페이지
+    2. 위의 페이지를 기반으로 지난 일주일 동안 좋아요를 누른 사람이 가장 많이 늘어난 페이지의 순으로 가중치를 설정
+    3. 가중치에 따라 페이지의 feed에서 언급되는 키워드들의 가중치도 결정됨
+    4. 즉, 페이지 A, B 가 있고 A가 B보다 가중치가 클 때, 각각 다른 키워드가 똑같은 횟수 만큼 언급되더라도 A에서의 키워드가 더 중요함
+    5. 페이지에서 파싱하는 포스트는 하루 또는 일주일 내로 올라온 것으로 제한함(경우는 더 늘어날 수 있음)
+
+***
+
+> ## 8/26
+- socialbakers 파싱
+    * 자체적으로 페이스북에서 원하는 기준으로 페이지 랭킹을 얻는 것은 힘들고 시간이 오래 걸릴 것이라고 생각함  
+    => 
+    * 처음에는 git에 있는 소스로 가져다 쓰려고 하였지만 오래된 코드라서 현재의 웹 페이지에 맞지 않음 => 직접 웹을 뜯어봐야 함
+    * https://www.socialbakers.com/statistics/facebook/pages/local/south-korea/sport/page-1-5/
+    * 페이스북 통계 페이지의 로컬 팬, 한국에서 카테고리는 스포츠, 그리고 보이는 순위는 1-5
+    * 만약 TOP 100을 얻고 싶다면 맨 뒤의 url을 page-1-5, page-6-10 으로 두 번  얻어야 한다(한 번에 50개씩만 보임)
+- facebook graph api
+    * 최근 일주일 동안의 페이지에서 인기 댓글 얻기  
+`page_id/?fields=posts.since(1471577006){comments.limit(5){id,like_count},link}`
