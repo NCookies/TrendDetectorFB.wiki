@@ -50,3 +50,14 @@ probably a simple gradient of topic frequency would work -- large positive gradi
 - facebook graph api
     * 최근 일주일 동안의 페이지에서 인기 댓글 얻기  
 `page_id/?fields=posts.since(1471577006){comments.limit(5){id,like_count},link}`
+
+***
+
+> ## 8/28
+- 페이스북 페이지 랭킹에 따라 가중치를 부여하기 위해서 자료를 찾아봄
+    * 그에 따라 AHP 라는 기법을 발견함
+    * 설문조사를 분석하기 위해서 파생된 것으로 주관적인 것을 객관적인 수치로 바꾸어주고, 수학적인 증거도 있음
+    * 그 중 대표적인 것은 쌍대비교로 서로 다른 의견이나 대안들을 두개씩 비교하여 우선순위를 결정하는 방법임
+    * 하지만 이 방법이 내가 부여하려는 가중치를 설정할 때 과연 적합한지 의문이 들었고, 만약 비교를 한다고 해도 그 가중치를 어떻게 적용할 것인지 잘 모르겠음
+    * 결론은 우선 가중치를 적용하는 것은 보류하고 TOP 100의 페이지 id를 얻어 그래프 api를 통해 파싱하기로 함
+- 
