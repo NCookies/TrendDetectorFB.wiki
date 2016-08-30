@@ -65,6 +65,6 @@ probably a simple gradient of topic frequency would work -- large positive gradi
 ***
 
 > ## 8/29
-- 논문 읽는 중
+- 트위터의 트렌드를 분석하고 알고리즘을 설계한 논문
     * 링크 참조  [https://blog.twitter.com/2015/trend-detection-social-data](https://blog.twitter.com/2015/trend-detection-social-data)
     * 자세한 내용은 [여기에](https://github.com/jeffakolb/Gnip-Trend-Detection/raw/master/paper/trends.pdf)
