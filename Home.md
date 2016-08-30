@@ -61,3 +61,10 @@ probably a simple gradient of topic frequency would work -- large positive gradi
     * 하지만 이 방법이 내가 부여하려는 가중치를 설정할 때 과연 적합한지 의문이 들었고, 만약 비교를 한다고 해도 그 가중치를 어떻게 적용할 것인지 잘 모르겠음
     * 결론은 우선 가중치를 적용하는 것은 **보류** 하고 TOP 100의 페이지 id를 얻어 그래프 api를 통해 파싱하기로 함
 - log-likelihood-ratios
+
+***
+
+> ## 8/29
+- 논문 읽는 중
+    * 링크 참조  [https://blog.twitter.com/2015/trend-detection-social-data](https://blog.twitter.com/2015/trend-detection-social-data)
+    * 자세한 내용은 [여기에](file:///C:/Users/Woo/Downloads/trends.pdf)
