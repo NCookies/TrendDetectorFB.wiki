@@ -68,3 +68,14 @@ probably a simple gradient of topic frequency would work -- large positive gradi
 - 트위터의 트렌드를 분석하고 알고리즘을 설계한 논문
     * 링크 참조  [https://blog.twitter.com/2015/trend-detection-social-data](https://blog.twitter.com/2015/trend-detection-social-data)
     * 자세한 내용은 [여기에](https://github.com/jeffakolb/Gnip-Trend-Detection/raw/master/paper/trends.pdf)
+
+***
+
+> ## 9/2
+- 논문 작성 내용
+    * 참고 논문은 어떤 내용인가?
+    * 트렌드의 키워드를 어떻게 추출할 것인가?
+    * 만약 키워드의 형태가 조금씩 바뀌지만 같은 뜻이라면?? 유사도?? 토픽??
+    * 얻은 키워드를 어디에 사용할 것인가?
+    * Mean Shift 같은 모양은 신조어?? 일정하게 가다가 갑자기 상승, 그리고 다시 일정하게
+    * 미국의 가장 큰 도서관에서 모든 책을 스캔 -> 자주 사용하는 단어를 분석(어떤 시대에는 어떤 단어가 많이 사용되었고 그것이 그 당시의 트렌드가 아닌가?)
