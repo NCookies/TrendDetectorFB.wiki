@@ -79,3 +79,4 @@ probably a simple gradient of topic frequency would work -- large positive gradi
     * 얻은 키워드를 어디에 사용할 것인가?
     * Mean Shift 같은 모양은 신조어?? 일정하게 가다가 갑자기 상승, 그리고 다시 일정하게
     * 미국의 가장 큰 도서관에서 모든 책을 스캔 -> 자주 사용하는 단어를 분석(어떤 시대에는 어떤 단어가 많이 사용되었고 그것이 그 당시의 트렌드가 아닌가?)
+    * 9/9 까지 한글 8페이지 분량으로 간단하게 작성
