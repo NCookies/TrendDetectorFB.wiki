@@ -84,8 +84,12 @@ probably a simple gradient of topic frequency would work -- large positive gradi
     * 9/9 까지 한글 8페이지 분량으로 간단하게 작성
 - socialbakers 파싱 프로그램 구현 시작
 
+***
+
 > ## 9/3
 - 저녁 이후부터 코딩을 시작했지만 beautiful soup를 오랜만에 사용해봐서 시행착오를 많이 겪음
+
+***
 
 > ## 9/4
 - 파싱 프로그램 완성
