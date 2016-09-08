@@ -101,3 +101,17 @@ probably a simple gradient of topic frequency would work -- large positive gradi
         * beautiful soup에서 태그로부터 속성 값을 얻어올 때에는 (tag).attrs.get('attribute_name')의 방식으로 해야 함
         * csv에 데이터를 입력하려고 할 때 유니코드 관련 에러가 발생함. 그렇지만 기본적으로 내장된 csv 모듈에서는 이를 해결하기 귀찮고 어려워 unicodecsv 라는 외부 모듈을 사용함
         * 이후 참고 사항은 git에 올려져 있는 소스를 참고할 것.
+
+***
+
+> ## 9/6
+- gnip 의 트위터 트렌드 논문을 눈으로 읽다가 한 번 훑고나니 기억에 남는 것이 없어 직접 번역해서 글을 쓰기로 함
+    * 번역한 부분 : 3  Brief Survey of Analytical Approaches
+    * 간단요약 : 성능 지수를 나타내는 η, 클 수록 트렌드일 가능성이 높아짐
+
+***
+
+> ## 9/7
+- point-by-point Possion model 파트를 번역함
+    * 일반적으로 트윗 같은 예상되는 수가 일 때, 주어진 시간 창에서 관측된  “#scouts” 트윗의 가능성이 P인 푸아송 분포를 따름
+    * 이 모델은 빠르고 구현하기 쉬우며, 설명하기에도 어렵지 않다
