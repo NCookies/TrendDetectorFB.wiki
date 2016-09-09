@@ -115,3 +115,14 @@ probably a simple gradient of topic frequency would work -- large positive gradi
 - point-by-point Possion model 파트를 번역함
     * 일반적으로 트윗 같은 예상되는 수가 일 때, 주어진 시간 창에서 관측된  “#scouts” 트윗의 가능성이 P인 푸아송 분포를 따름
     * 이 모델은 빠르고 구현하기 쉬우며, 설명하기에도 어렵지 않다
+
+***
+
+> ## 9/8
+- 휴먼테크에 논문을 제출해보기로 결정
+        * 삼성 주최, 규모가 큼
+        * 기존의 주제 확장 필요
+- 논문 초록 작성
+        * 간단한 개요와 모델 몇 가지를 정리함
+        * 내용이 많이 부족하므로 이후 보충 필요
+        * 알고리즘 구체화 필요
