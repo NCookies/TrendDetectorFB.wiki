@@ -151,6 +151,12 @@ probably a simple gradient of topic frequency would work -- large positive gradi
 ***
 
 > ## 9/14
+- 3.3 A Data-driven Method 파트 일부 번역
+- 4 Conclusion 번역
+    * 논문을 전체적으로 한 번 훑어본 결과 성능은 A Data-driven Method가 가장 뛰어나지만 대량의 누적된 데이터를 가지고 있어야 함
+    * 이는 아직 데이터 수집을 제대로 시작도 하지 않은 현 상황에는 알맞지 않음
+    * 따라서 필요한 데이터가 그렇게 많지 않은 **point-by-point Poisson**을 프로젝트의 핵심 모델로 사용하기로 함\
+    * github에 있는 소스 코드 분석 필요
 - 페이스북 Graph API를 이용하여 게시글과 인기 코멘트 5개를 크롤링하는 프로그램 작업 시작
     * 페이스북 앱을 등록하여 ACCESS_TOKEN을 받음(API 이용시 필수) 
     * 기존에 socialbakers에서 받아왔던 페이스북의 페이지들의 id를 이용하여 게시글 크롤링
@@ -288,15 +294,16 @@ https://graph.facebook.com/?ids=111668955554282,496657243716553,176568119021613,
 - 데이터 수집 로직을 간단하게 구현해보았으니 데이터 분석을 해보자
     * [Gnip-Trend-Detection](https://github.com/jeffakolb/Gnip-Trend-Detection)을 참고하기로 함
     * 코드 예제를 실행해보기로 함(bash shell 필요, README.md 참고)
-        * 먼저 적절하고 크기가 균등하게 된 기간 단위를 얻기 위해서 [rebin](https://en.wiktionary.org/wiki/rebin) 스크립트를 사용한다. 2시간 기간 단위를 이용하여 example 디렉터리에 아웃풋 값을 넣어보자.
+- 먼저 적절하고 크기가 균등하게 된 기간 단위를 얻기 위해서 [rebin](https://en.wiktionary.org/wiki/rebin) 스크립트를 사용한다. 2시간 기간 단위를 이용하여 example 디렉터리에 아웃풋 값을 넣어보자.
 ```
 cat example/example.csv | python trend_rebin.py -c example/config.cfg > example/scotus_rebinned.csv
 - 파이프 연산자는 간단하게 설명하면 파이프 연산자 왼쪽의 표준출력 값을 우측 명령어의 표준입력으로 얻어옴
 - 여기서 > 기호는 python trend_rebin.py -c example/config.cfg 의 출력 값을 example/scotus_rebinned.csv라는 파일로 저장하겠다는 의미임
 (원문에는 python 명령어가 없었지만 그대로 실행하면 오류 발생, 임의로 넣었지만 정상적으로 구동함)
 ```
-
-        * 다음으로 우리는 re-binned 된 데이터를 기반으로 분석 스크립트를 실행할 것이다. 모든 모델링 명세는 config file 안에 있다는 것을 명심하자.
+- 다음으로 우리는 re-binned 된 데이터를 기반으로 분석 스크립트를 실행할 것이다. 모든 모델링 명세는 config file 안에 있다는 것을 명심하자.
 ```
 cat example/scotus_rebinned.csv | trend_analyze.py -c example/config.cfg > example/scotus_analyzed.csv
+오류 발생
 ```
+- 위의 예제에서 오류가 발생하여 소스 코드를 분석해보기로 함
