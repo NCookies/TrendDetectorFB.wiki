@@ -304,7 +304,30 @@ cat example/example.csv | python trend_rebin.py -c example/config.cfg > example/
 - 다음으로 우리는 re-binned 된 데이터를 기반으로 분석 스크립트를 실행할 것이다. 모든 모델링 명세는 config file 안에 있다는 것을 명심하자.
 ```
 cat example/scotus_rebinned.csv | trend_analyze.py -c example/config.cfg > example/scotus_analyzed.csv
-오류 발생
+Traceback (most recent call last):
+  File "trend_rebin.py", line 14, in <module>
+    from gnip_trend_detection.analysis import rebin
+  File "C:\Users\SeungWoo_2\Desktop\AnalysisTrend\Gnip-Trend-Detection-master\gnip_trend_detection\analysis.py", line 16, in <module>
+    import matplotlib.pyplot as plt
+  File "C:\Python27\lib\site-packages\matplotlib\pyplot.py", line 29, in <module>
+    from matplotlib.figure import Figure, figaspect
+  File "C:\Python27\lib\site-packages\matplotlib\figure.py", line 36, in <module>
+    from matplotlib.axes import Axes, SubplotBase, subplot_class_factory
+  File "C:\Python27\lib\site-packages\matplotlib\axes\__init__.py", line 4, in <module>
+    from ._subplots import *
+  File "C:\Python27\lib\site-packages\matplotlib\axes\_subplots.py", line 10, in <module>
+    from matplotlib.axes._axes import Axes
+  File "C:\Python27\lib\site-packages\matplotlib\axes\_axes.py", line 14, in <module>
+    from matplotlib import unpack_labeled_data
+ImportError: cannot import name unpack_labeled_data
+```
+**오류 해결**
+- [참조 링크](http://stackoverflow.com/questions/33720656/python-2-import-error-cannot-import-name-unpack-labeled-data)
+- 혹시나 하는 심정으로 matplotlib을 업그레이드 하였더니 정상적으로 실행됨
+```
+pip uninstall matplotlib
+pip uninstall matplotlib
+pip install --upgrade matplotlib
 ```
 - 위의 예제에서 오류가 발생하여 소스 코드를 분석해보기로 함
     * 모듈 : [logging 모듈](http://gyus.me/?p=418), [ConfigParser 모듈](http://flowerykeyboard.tistory.com/8)
