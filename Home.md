@@ -147,3 +147,142 @@ probably a simple gradient of topic frequency would work -- large positive gradi
         * 때문에 트렌드를 검출하는 분야를 세분화함
         * 최근 어떤 단어가 출현하는 횟수가 급증했는지, 같이 언급되는 단어에는 무엇이 있는지
         * 트렌드인 키워드가 어떤 카테고리에 속해 있는지 얻어내는 알고리즘
+
+***
+
+> ## 9/14
+- 페이스북 Graph API를 이용하여 게시글과 인기 코멘트 5개를 크롤링하는 프로그램 작업 시작
+    * 페이스북 앱을 등록하여 ACCESS_TOKEN을 받음(API 이용시 필수) 
+    * 기존에 socialbakers에서 받아왔던 페이스북의 페이지들의 id를 이용하여 게시글 크롤링
+    * 아래의 api 구문을 이용하여 페이스북 페이지의 특정 시간부터 올라온 게시글의 본문과 링크, 그리고 좋아요 수가 많은 코멘트 5개를 얻어올 수 있음
+`284788688835/?fields=posts.since(1471577006){comments.limit(5){id,like_count,message},link,message,message_tags}`  
+    * 대략 아래와 같은 메세지를 받을 수 있음(일부 생략)  
+```
+{
+  "posts": {
+    "data": [
+      {
+        "link": "https://www.facebook.com/KFA/photos/a.10152860778398836.1073741827.284788688835/10154606612708836/?type=3",
+        "message": "여러분의 한가위 소원은 무엇인가요? 🌕🙏🏼",
+        "id": "284788688835_10154606612708836",
+        "comments": {
+          "data": [
+            {
+              "id": "10154606612708836_10154606658368836",
+              "like_count": 3,
+              "message": "앆ㅋㄱㅋㄱㅋ귀여우어ㅠㅠㅠㅠㅠㅠ아진짜 이 사진 너무좋다ㅠㅠㅠㅠㅠㅜㅜㅜ대한민국 축구 국가대표팀 감사합니다ㅠㅠㅠㅠ진짜 이런 예쁜사진 만들어줘서 고마워용😍 
+보름달님, 제 소원은 흥민선수랑 결혼하는거 입니다ㅠㅠㅠㅠ주변에서 다 이루어 질 수 없다고하는데 진짜 보란듯이 제 소원이 이뤄졌움 좋겠어요ㅠㅠ흥민선수와 대한민국 축구 국가대표팀 모두 응원합니당!😝💚💚💚 화이팅! 흥해라 손흥민✊💕"
+            },
+            {
+              "id": "10154606612708836_10154606701323836",
+              "like_count": 3,
+              "message": "민정 손흥민 감독한테 제대로 예쁨받고 교체안당하고 주전자리잡고 더더 성공하기😂😂😂"
+            },
+            {
+              "id": "10154606612708836_10154606914898836",
+              "like_count": 1,
+              "message": "서수민 동기되는거 바라지도않아요 물론 그랬으좋겟지만 우리 대학교 붙게해주세요 면접 잘보게해주세요"
+            },
+            {
+              "id": "10154606612708836_10154606846448836",
+              "like_count": 1,
+              "message": "인천전자랜드엘리펀츠농구단이 이종현 강상재 최준용 허훈중 두명을얻는거랑 포웰선수가다시돌아왔으면 대한민국월드컵축구대표팀이 10월6일키타르전 10월11일이란전이기는모습보고싶습니다 그리고 fc서울이전북현대흘딱한판이라도이기는모습보고싶습니다 피파온라인3유로전설한명얻고싶습니다"
+            },
+            {
+              "id": "10154606612708836_10154606937878836",
+              "like_count": 2,
+              "message": "9회 연속 월드컵 본선 진출 꼭 할수 있게 해 주세요 다시가자 나가자 싸우자 이기자 승리하자 아자아자가자 가자 대한민국 축구 국가대표팀 슈틸리케 감독님 화이팅!!! 🌕🌕🌕"
+            }
+          ]
+```
+
+***
+
+> ## 9/15
+- 위에서 언급한 방법으로도 충분히 원하는 데이터를 얻어낼 수 있지만 이와 같은 요청을 적어도 800번은 반복해야 함
+    * Graph API 문서에서 단일 GET 요청에서 여러 노드를 검색할 수 있는 방법을 알아냄
+    * 문서내용([참조 문서](https://developers.facebook.com/docs/graph-api/using-graph-api))
+```
+GET graph.facebook.com
+  /?ids=platform,me
+이 호출은 다음 개별 API 요청과 동일합니다.
+GET graph.facebook.com
+  /platform
+GET graph.facebook.com
+  /me
+```
+    * 여러 시행착오를 겪음
+```
+https://graph.facebook.com/?ids=284788688835/?fields=posts.since(1471577006){comments.limit(5){id,like_count},link}&access_token=183403405424388|P0NKn-DWwcKfNpLB99nfKDLNTH0
+https://graph.facebook.com/posts?ids={111668955554282},{284788688835}
+```
+    * 결과적으로 해결 방법을 찾음
+```
+https://graph.facebook.com/?ids=111668955554282,496657243716553,176568119021613,194806033875286,141962659170409,431665770216673,102272326495825,281196138649965,10150097174480584,113968985369946,161344933920283,282560198486122,7144906559,207168969380470,122271421173562,314882591487,113411472062884,144295415698036,198222053563803,210960618957553,121866131216888,102926723088020,204071546359884,188245544527182,190935550953478,130609873649000,416098605075505,178230372316432,131041580292444,152857838107621,315033951845369,167987083242450,214824885202505,261960300603503,182368861838705,227849523977652,176419105710759,269835863087249,289955041017153,657120014400763,112886518755127,130282737031996,154934744601693,143887898965409,215712131799664,237249132994502,100312556835964,692730187404788,181888958532168,319438251423068&fields=posts.since(1473897600){comments.limit(5){id,like_count,message},link,message,message_tags}&access_token=183403405424388|P0NKn-DWwcKfNpLB99nfKDLNTH0
+```
+    * 먼저 https://graph.facebook.com/로 어디에 GET 요청을 할지 지정
+    * ?ids={id1}, {id2}... 를 이용하여 어떤 객체에 대한 정보를 요청할 것인지 페이지(노드)의 id를 입력해야 함
+    * &fields=... 부분은 객체에서 어떠한 정보를 얻어낼 것인지 명시해야 함
+    * &access_token에서 | 앞의 부부은 등록한 페이스북 앱 ID임, 뒤의 내용은 앱 시크릿 코드를 암호화한 것이라고 추측함
+    * 위의 request url을 브라우저에 입력하면 json 형태의 데이터를 얻어낼 수 있음(이하 생략), 알아볼 수 없는 글자들은 문자 인코딩 필요
+```
+{
+   "111668955554282": {
+      "id": "111668955554282"
+   },
+   "496657243716553": {
+      "posts": {
+         "data": [
+            {
+               "link": "https://www.facebook.com/himart/videos/1179865435395727/",
+               "message": "\ubbf8\ubaa8\ub9cc\ud07c \uc0c1\ud07c\ubc1c\ub784\ud55c \uadf8\ub140, \uc18c\uc720\uc9c4\uc758 \uc8fc\ubc29\u2605\n\ud558\uc774\ub9c8\ud2b8 \ud0a4\uce5c\ub300\uc804 \ube44\ud558\uc778\ub4dc \uc2a4\ud1a0\ub9ac~\n\n#\ud558\uc774\ub9c8\ud2b8\uc5d0\uc11c\n#\ub611\uc18c\ub9ac_\ub098\uac8c_\uc900\ube44\ud558\uc138\uc694!#\uc18c\uc720\uc9c4_\ub3c4_\ubc18\ud568\n\n\u261e\ub86f\ub370\ud558\uc774\ub9c8\ud2b8 \ub300\ud55c\ubbfc\uad6d \ud504\ub9ac\ubbf8\uc5c4 \ud0a4\uce5c\ub300\uc804\n\u2714\uae30\uac04 : 2016.09.02(\uae08) ~ 2016.09.26(\uc6d4)",
+               "id": "496657243716553_1179865435395727"
+            },
+            {
+               "link": "https://www.facebook.com/himart/photos/a.497185556997055.1073741827.496657243716553/1179853945396876/?type=3",
+               "message": "\ubc14\ub78c\ucc98\ub7fc \uc2a4\uccd0\uac00\ub294\n\ud754\ud55c Promise\uac00 \uc544\ub2c8\uae38\u2026\u2605\n\n\ub0b4 \uc790\uc2e0\uacfc \uc9c0\ud0ac \uc218 \uc5c6\ub294 \uc57d\uc18d of \uc57d\uc18d\uc740?\n\n#\uc544\ubb34\ub9ac_\ub2e4\uc9d0\ud574\ubd10\ub3c4\n#\ubafc\ube44\uc6b0\uc2a4\uc758_\ub760",
+               "id": "496657243716553_1179854048730199",
+               "comments": {
+                  "data": [
+                     {
+                        "id": "1179854048730199_1184729821575955",
+                        "like_count": 0,
+                        "message": "#\ud558\uc774\ub9c8\ud2b8 #\ubc14\ub78c\ucc98\ub7fc\uc2a4\uccd0\uac00\ub294\ud754\ud55c\uc57d\uc18d #\ub0b4\uc790\uc2e0\uacfc\uc9c0\ud0ac\uc218\uc5c6\ub294\uc57d\uc18d #\uc544\ubb34\ub9ac\ub2e4\uc9d0\ud574\ubd10\ub3c4 #\ubafc\ube44\uc6b0\uc2a4\uc758\ub760 \ud558\ub098\ub9cc\uba39\uace0\uadf8\ub9cc\uba39\uc5b4\uc57c\uc9c0\ub9e8\ub0a0\ud558\ub294\ub370 \uc774\uc81c\uba39\ub294\uac70\uc5d0\uc190\ub300\uc9c0\uc54a\uaca0\uc5b4\u3160\u3160 \uc784\ud604\ucca0 \ub3c4\uc640\uc918"
+                     },
+                     {
+                        "id": "1179854048730199_1184893451559592",
+                        "like_count": 0,
+                        "message": "\uae40\uc218\ud76c \ud06c\uc544\ud558\uba74\uc11c \ud558\ub098\ub9cc\uba39\uace0 \uc774\ub530 \uc0b0\ucc45\uac00\uc57c\uc9c0\u314e\u314e\u314e\ud06c\uc544 \ud55c\ud310\ub9cc\ud558\uace0 \uacf5\ubd80\ud574\uc57c\uc9c0 \uc544 \ub208\uc544\ud504\ub124 \uc2ed\ubd84\ub9cc \uc26c\ub2e4 \uacf5\ubd80\ud574\uc57c\uc9c0"
+                     },
+                     {
+                        "id": "1179854048730199_1184736311575306",
+                        "like_count": 0,
+                        "message": "\uc2ac\uae30 \ud06c\uc544\ub97c\ud558\uba74\uc11c \ud558\ub098\ub9cc\uba39\uace0 \ub0b4\uc77c\uc6b4\ub3d9\ud558\uc790.\n\uc544 \ud06c\uc544\ud55c\ud310\ub9cc \ub354\ud558\uace0 \ub044\uc790 \uc544\uacf5\ubd80\ud560\uc2dc\uac04\uc774\ub124 \uc2ed\ubd84\ub9cc \ub354\uc26c\uace0 \uacf5\ubd80\ud574\uc57c\uc9c0"
+                     },
+                     {
+                        "id": "1179854048730199_1184812521567685",
+                        "like_count": 0,
+                        "message": "\ub531 10\ubd84\ub9cc \uc624\ubc84\uc6cc\uce58 \ud558\uba74\uc11c \uc26c\uc5b4\uc57c\uc9c0.."
+                     },
+                     {
+                        "id": "1179854048730199_1184895158226088",
+                        "like_count": 0,
+                        "message": "\uc804\ubd80\ub2e4\u314b\u314b"
+                     }
+                  ]
+```
+
+***
+
+> ## 9/16
+- 자연어 라이브러리를 이용하여 크롤링한 데이터에서 키워드를 얻어내야 함
+    * 참고 자료 : [파이콘 발표 ppt](https://www.lucypark.kr/slides/2014-pyconkr/#1), [korean stop words](http://www.ranks.nl/stopwords)
+    * stop words란 일반적으로 자주 사용되는 형태소, 어구 등을 말하며 이러한 것들은 트렌드 분석에서 제외되어야 함(추후 추가 예정)
+    * 파이썬에는 NLP(National Language Processing, 자연 언어 처리)를 지원하는 NLTk라는 라이브러리가 있음
+    * 하지만 이는 영어를 기준으로 만들어졌기 때문에 한글로는 불가능
+    * KoNLPy라는 라이브러리 지원([github 주소](https://github.com/konlpy/konlpy))
+    * 페이스북에서 사람들이 작성한 글에서 형태소 분석을 통해 키워드의 카운트 등을 알아낼 수 있음
+
+***
+
+> ## 9/17
