@@ -295,6 +295,7 @@ cat example/example.csv | python trend_rebin.py -c example/config.cfg > example/
 - 여기서 > 기호는 python trend_rebin.py -c example/config.cfg 의 출력 값을 example/scotus_rebinned.csv라는 파일로 저장하겠다는 의미임
 (원문에는 python 명령어가 없었지만 그대로 실행하면 오류 발생, 임의로 넣었지만 정상적으로 구동함)
 ```
+
         * 다음으로 우리는 re-binned 된 데이터를 기반으로 분석 스크립트를 실행할 것이다. 모든 모델링 명세는 config file 안에 있다는 것을 명심하자.
 ```
 cat example/scotus_rebinned.csv | trend_analyze.py -c example/config.cfg > example/scotus_analyzed.csv
