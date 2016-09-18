@@ -307,3 +307,5 @@ cat example/scotus_rebinned.csv | trend_analyze.py -c example/config.cfg > examp
 오류 발생
 ```
 - 위의 예제에서 오류가 발생하여 소스 코드를 분석해보기로 함
+    * 모듈 : [logging 모듈](http://gyus.me/?p=418), [ConfigParser 모듈](http://flowerykeyboard.tistory.com/8)
+    * 약간 낯선 개념들이기는 하지만 오픈 소스에서 유용하게 쓰이니 알아두자
