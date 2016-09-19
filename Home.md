@@ -297,7 +297,7 @@ https://graph.facebook.com/?ids=111668955554282,496657243716553,176568119021613,
 - 아래 내용은 실제 예제를 실행해본 것임
 
 `
-    1. 먼저 적절하고 크기가 균등하게 된 기간 단위를 얻기 위해서 [rebin](https://en.wiktionary.org/wiki/rebin) 스크립트를 사용한다. 2시간 기간 단위를 이용하여 example 디렉터리에 아웃풋 값을 넣어보자.
+    1. 먼저 적절하고 크기가 균등하게 된 기간 단위를 얻기 위해서` [rebin](https://en.wiktionary.org/wiki/rebin) `스크립트를 사용한다. 2시간 기간 단위를 이용하여 example 디렉터리에 아웃풋 값을 넣어보자.
 `
 ```
 cat example/example.csv | python trend_rebin.py -c example/config.cfg > example/scotus_rebinned.csv  
