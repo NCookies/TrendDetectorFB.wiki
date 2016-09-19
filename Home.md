@@ -294,16 +294,24 @@ https://graph.facebook.com/?ids=111668955554282,496657243716553,176568119021613,
 - 데이터 수집 로직을 간단하게 구현해보았으니 데이터 분석을 해보자
     * [Gnip-Trend-Detection](https://github.com/jeffakolb/Gnip-Trend-Detection)을 참고하기로 함
     * 코드 예제를 실행해보기로 함(bash shell 필요, README.md 참고)
-1. 먼저 적절하고 크기가 균등하게 된 기간 단위를 얻기 위해서 [rebin](https://en.wiktionary.org/wiki/rebin) 스크립트를 사용한다. 2시간 기간 단위를 이용하여 example 디렉터리에 아웃풋 값을 넣어보자.
+- 아래 내용은 실제 예제를 실행해본 것임
+
+`
+    1. 먼저 적절하고 크기가 균등하게 된 기간 단위를 얻기 위해서 [rebin](https://en.wiktionary.org/wiki/rebin) 스크립트를 사용한다. 2시간 기간 단위를 이용하여 example 디렉터리에 아웃풋 값을 넣어보자.
+`
 ```
-cat example/example.csv | python trend_rebin.py -c example/config.cfg > example/scotus_rebinned.csv
-- 파이프 연산자는 간단하게 설명하면 파이프 연산자 왼쪽의 표준출력 값을 우측 명령어의 표준입력으로 얻어옴
-- 여기서 > 기호는 python trend_rebin.py -c example/config.cfg 의 출력 값을 example/scotus_rebinned.csv라는 파일로 저장하겠다는 의미임
+cat example/example.csv | python trend_rebin.py -c example/config.cfg > example/scotus_rebinned.csv  
+
+- 파이프 연산자는 간단하게 설명하면 파이프 연산자 왼쪽의 표준출력 값을 우측 명령어의 표준입력으로 얻어옴  
+- 여기서 > 기호는 python trend_rebin.py -c example/config.cfg 의 출력 값을 example/scotus_rebinned.csv라는 파일로 저장하겠다는 의미임  
 (원문에는 python 명령어가 없었지만 그대로 실행하면 오류 발생, 임의로 넣었지만 정상적으로 구동함)
 ```
-2. 다음으로 우리는 re-binned 된 데이터를 기반으로 분석 스크립트를 실행할 것이다. 모든 모델링 명세는 config file 안에 있다는 것을 명심하자.
+`
+    2. 다음으로 우리는 re-binned 된 데이터를 기반으로 분석 스크립트를 실행할 것이다. 모든 모델링 명세는 config file 안에 있다는 것을 명심하자.
+`
 ```
-cat example/scotus_rebinned.csv | trend_analyze.py -c example/config.cfg > example/scotus_analyzed.csv
+cat example/scotus_rebinned.csv | trend_analyze.py -c example/config.cfg > example/scotus_analyzed.csv  
+
 Traceback (most recent call last):
   File "trend_rebin.py", line 14, in <module>
     from gnip_trend_detection.analysis import rebin
@@ -320,6 +328,10 @@ Traceback (most recent call last):
   File "C:\Python27\lib\site-packages\matplotlib\axes\_axes.py", line 14, in <module>
     from matplotlib import unpack_labeled_data
 ImportError: cannot import name unpack_labeled_data
+```
+    3. 결과를 보기 위해서, 분석 이후에 plotting 스크립트에서 모두 패키징 된 plotting을 실행해보자
+```
+cat example/scotus_analyzed.csv | python trend_plot.py -c example/config.cfg
 ```
 **오류 해결**
 - [참조 링크](http://stackoverflow.com/questions/33720656/python-2-import-error-cannot-import-name-unpack-labeled-data)
