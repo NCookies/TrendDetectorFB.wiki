@@ -310,7 +310,7 @@ cat example/example.csv | python trend_rebin.py -c example/config.cfg > example/
     2. 다음으로 우리는 re-binned 된 데이터를 기반으로 분석 스크립트를 실행할 것이다. 모든 모델링 명세는 config file 안에 있다는 것을 명심하자.
 `
 ```
-cat example/scotus_rebinned.csv | trend_analyze.py -c example/config.cfg > example/scotus_analyzed.csv  
+cat example/scotus_rebinned.csv | python trend_analyze.py -c example/config.cfg > example/scotus_analyzed.csv  
 
 Traceback (most recent call last):
   File "trend_rebin.py", line 14, in <module>
