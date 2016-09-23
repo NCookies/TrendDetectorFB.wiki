@@ -370,3 +370,8 @@ pip install --upgrade matplotlib
     * 이후 간단한 로직 같은 경우에는 소스 코드에 첨부한 주석을 참고
     * 트렌드 분석 핵심 알고리즘 및 모델은 추후 추가 예정
 ![image](https://cloud.githubusercontent.com/assets/16646208/18772165/a059f1f8-817f-11e6-96dc-8f82a087bb3b.png)
+
+***
+
+> ## 9/23
+- 
