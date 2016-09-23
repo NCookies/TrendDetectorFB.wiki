@@ -363,5 +363,8 @@ pip install --upgrade matplotlib
         * rebin.py : 시계열 데이터를 원하는 시간 간격으로 통합(예를 들면 한 시간 간격의 시계열 데이터들을 두 시간 간격의 데이터로 변환함)
         * analysis.py : rebin 된 데이터들을 모델을 통해 eta 값을 얻어냄
         * model.py : 트렌드 분석 모델들을 구현한 코드(LinearRegressionModel, WeightedDataTemplates, DistanceMeasures), 모델들의 공통적인 함수로는 이전 데이터를 통해 분석값을 얻어내는 update(), 최종 결과를 출력 또는 반환하는 get_result()가 있음
+    * config.cfg : 프로그램을 실행할 때 필요한 설정 파일로 데이터 분석 범위, 모델 종류, 모드, 모델 설정 등이 있음
+    
+
 
 ![image](https://cloud.githubusercontent.com/assets/16646208/18772165/a059f1f8-817f-11e6-96dc-8f82a087bb3b.png)
