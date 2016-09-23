@@ -353,4 +353,15 @@ pip install --upgrade matplotlib
     * 10/20 까지는 논문 6장 준비 완료
     * 논문은 구체적인 코드보다는 방향성 제시(~한 방법으로 분석을 해보았고 ~한 결과를 얻어낼 수 있었다. 아마 이렇게 하면 ~처럼 할 수 있을 것이다 등)
     * 시각적 자료(그림, 차트 등 8개 정도)를 적극적으로 활용
-    * 
+
+***
+
+> ## 9/22
+- Gnip-Trend-Detection 소스 코드 분석 중
+    * 디렉터리 구조는 아래 사진을 참고
+    * gnip_trend_detection
+        * rebin.py : 시계열 데이터를 원하는 시간 간격으로 통합(예를 들면 한 시간 간격의 시계열 데이터들을 두 시간 간격의 데이터로 변환함)
+        * analysis.py : rebin 된 데이터들을 모델을 통해 eta 값을 얻어냄
+        * model.py : 트렌드 분석 모델들을 구현한 코드(LinearRegressionModel, WeightedDataTemplates, DistanceMeasures), 모델들의 공통적인 함수로는 이전 데이터를 통해 분석값을 얻어내는 update(), 최종 결과를 출력 또는 반환하는 get_result()가 있음
+
+![image](https://cloud.githubusercontent.com/assets/16646208/18772165/a059f1f8-817f-11e6-96dc-8f82a087bb3b.png)
