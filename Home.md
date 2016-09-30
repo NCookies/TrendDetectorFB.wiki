@@ -374,7 +374,17 @@ pip install --upgrade matplotlib
 ***
 
 > ## 9/23
-- 
+- trend_rebin.py, trend_analyze.py, trend_plot.py의 기능들을 한 번에 수행할 수 있는 스크립트인 trend_analyze_many.py 발견
+    * 트렌드를 검출해내는 trend_detector.py를 사용하기 위해서는 trend_analyze_many.py에서 반환하는 json 형식의 데이터를 이용해야만 함
+    * 처음부터 다시 소스코드 분석
+    * 한 번 해봤더니 어렵지 않게 느껴짐
+    * rebin과 model을 이용하여 analyze를 하는 부분에서는 계산 속도를 향상시키기 위해서 다중 프로세스를 사용함
+    * 파이썬의 내장 모듈 multiprocessor에 대해서 알아봐야 함
+    * Pycharm에서 프로그램을 실행할 때 인자를 전달하기 위해서는 [Run] - [Edit Configurations]에서 실행할 스크립트를 [Script]에서 선택하고 [Script Parameters]에 입력하면 됨
+
+***
+
+> ## 9/25
 
 ***
 
@@ -422,7 +432,6 @@ get_keyword.py
     * collect_data.py 설계(수정 가능)
 ```
 - python 프로그램을 실행할 때 argument로 페이스북 페이지를 파싱할지, 타임라인을 파싱할지 결정
-
 - 랭킹에서 페이스북 페이지의 아이디가 존재하지 않는 것이라면 다음과 같은 에러 발생
   File "C:/Users/SeungWoo_2/Desktop/AnalysisTrend/TrendDetection/get_data/ParseAPI.py", line 72, in <module>
     main()
@@ -431,13 +440,9 @@ get_keyword.py
   File "C:\Python27\lib\site-packages\unicodecsv\py2.py", line 117, in next
     row = self.reader.next()
 _csv.Error: new-line character seen in unquoted field - do you need to open the file in universal-newline mode?
-
 - 위의 오류를 except로 페이지를 다시 파싱하도록 지정
-
 - 정기적으로는 일주일마다 페이지 랭킹 갱신
-
 - 데이터 수집은 한 시간 간격으로 설정(서버 사이드)
-
 - 이 스크립트에서 해야할 일(페이스북 페이지 파싱)
     * 만약 페이지가 삭제되었거나 변경 사항이 있어 오류가 발생하는 경우 socialbakers에서 파싱하여 다시 갱신
     * 랭킹 페이지에서 데이터를 가져오고 json 파일로 저장
@@ -446,3 +451,6 @@ _csv.Error: new-line character seen in unquoted field - do you need to open the 
 - 만약 타임라인을 파싱하고 싶다면(예정)
     *
 ```
+
+> ## 9/30
+- 밀린 작업일지 작성
