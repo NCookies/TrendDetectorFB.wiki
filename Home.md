@@ -396,6 +396,7 @@ Counter({u'수': 20, u'이벤트': 17, u'나': 15, u'16.': 15, u'※': 13, u'10.
     * 페이스북에서 데이터를 수집하기 위해 사용자가 실행하는 스크립트 : collect_data.py
     * 수집한 데이터를 이용하여 트렌드를 분석하는 스크립트 : trend_analyze_many.py
     * 분석한 데이터를 이용하여 트렌트 수치 검출 : trend_detector.py
+    * 데이터 수집부터 분석, 트렌드 탐지까지 할 때 필요한 다양한 옵션이나 파일 이름 등이 명시 : config.cfg
     * get_data 패키지 구성
 ```
 crawl_socialbakers.py : socialbakers 페이스북 TOP 100 페이지 목록 파싱
@@ -412,4 +413,36 @@ parse_facebook.py : facebook graph api를 이용하여 페이스북 페이지의
 get_keyword.py
 입력값 : rank_pages.csv(페이지 아이디를 얻어오기 위해), 파싱할 json 데이터(api_data.json)
 반환값 : 형태소, 단어 별로 카운트된 데이터
+```
+- 데이터 수집에서 main() 역할을 하는 collect_data.py 작성 중
+    * 파일 이름이나 경로 같이 변동될 수 있는 부분들을 스크립트 내부가 아니라 config.cfg 에서 설정하기 위해 로직을 약간 수정
+    * 현재 json 데이터에서 키워드를 파싱하는 단계를 진행 중
+    * json 형태를 약간 바꾸자 get_keyword.py 에서 오류 발생
+    * argument와 config 파서 구현, log를 찍기 위한 logger 생성
+    * collect_data.py 설계(수정 가능)
+```
+- python 프로그램을 실행할 때 argument로 페이스북 페이지를 파싱할지, 타임라인을 파싱할지 결정
+
+- 랭킹에서 페이스북 페이지의 아이디가 존재하지 않는 것이라면 다음과 같은 에러 발생
+  File "C:/Users/SeungWoo_2/Desktop/AnalysisTrend/TrendDetection/get_data/ParseAPI.py", line 72, in <module>
+    main()
+  File "C:/Users/SeungWoo_2/Desktop/AnalysisTrend/TrendDetection/get_data/ParseAPI.py", line 49, in main
+    for row, i in zip(reader, range(0, 801)):
+  File "C:\Python27\lib\site-packages\unicodecsv\py2.py", line 117, in next
+    row = self.reader.next()
+_csv.Error: new-line character seen in unquoted field - do you need to open the file in universal-newline mode?
+
+- 위의 오류를 except로 페이지를 다시 파싱하도록 지정
+
+- 정기적으로는 일주일마다 페이지 랭킹 갱신
+
+- 데이터 수집은 한 시간 간격으로 설정(서버 사이드)
+
+- 이 스크립트에서 해야할 일(페이스북 페이지 파싱)
+    * 만약 페이지가 삭제되었거나 변경 사항이 있어 오류가 발생하는 경우 socialbakers에서 파싱하여 다시 갱신
+    * 랭킹 페이지에서 데이터를 가져오고 json 파일로 저장
+    * json 파일에서 message 부분을 파싱하여 키워드 빈도수 수집
+    * 이를 기반으로 주어진 포맷을 기준으로 csv 파일 작성
+- 만약 타임라인을 파싱하고 싶다면(예정)
+    *
 ```
