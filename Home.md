@@ -404,6 +404,8 @@ Counter({u'수': 20, u'이벤트': 17, u'나': 15, u'16.': 15, u'※': 13, u'10.
 ```
 ![image](https://cloud.githubusercontent.com/assets/16646208/18874977/ebb504f8-84fe-11e6-9590-2db06479edd6.png)
 
+***
+
 > ## 9/29
 - 본격적으로 페이스북에서 데이터를 수집하기 위한 로직과 스크립트를 재구성함
     * 데이터를 수집하여 데이터 셋을 만들기 위한 get_data 와 데이터를 분석하는 오픈소스 ginp_trend_detection 패키지를 생성함
@@ -455,6 +457,8 @@ _csv.Error: new-line character seen in unquoted field - do you need to open the 
 - 만약 타임라인을 파싱하고 싶다면(예정)
     *
 ```
+
+***
 
 > ## 9/30
 - 밀린 작업일지 작성
