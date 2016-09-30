@@ -408,3 +408,8 @@ parse_facebook.py : facebook graph api를 이용하여 페이스북 페이지의
 입력값 : rank_pages.csv, API 엑세스 토큰
 반환값 : graph api에서 얻어온 데이터를 json 형태로 반환
 ```
+```
+get_keyword.py
+입력값 : rank_pages.csv(페이지 아이디를 얻어오기 위해), 파싱할 json 데이터(api_data.json)
+반환값 : 형태소, 단어 별로 카운트된 데이터
+```
