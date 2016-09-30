@@ -385,6 +385,7 @@ pip install --upgrade matplotlib
 ***
 
 > ## 9/25
+- 한게 있나...?
 
 ***
 
