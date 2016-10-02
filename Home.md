@@ -462,3 +462,4 @@ _csv.Error: new-line character seen in unquoted field - do you need to open the 
 
 > ## 9/30
 - 밀린 작업일지 작성
+- 컴활 필기 시험(합격)
