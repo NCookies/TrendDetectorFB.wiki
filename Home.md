@@ -484,6 +484,8 @@ _csv.Error: new-line character seen in unquoted field - do you need to open the 
     * facebook graph api에서는 한 번에 여러 개의 아이디를 요청할 때 갯수에 제한이 있는데 그 때문에 여러 번 나눠서 request를 해야함
     * 그래서 여러 개의 json 객체를 이어붙어야 함
 
+***
+
 > ## 10/2
 - json 객체를 이어붙이는데 오류가 발생
     * 여러 시행착오 끝에 아래와 같은 로직을 통해 json 파일 생성
