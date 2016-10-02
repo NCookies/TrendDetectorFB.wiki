@@ -463,3 +463,59 @@ _csv.Error: new-line character seen in unquoted field - do you need to open the 
 > ## 9/30
 - 밀린 작업일지 작성
 - 컴활 필기 시험(합격)
+- 갑자기 BeautifulSoup4에서 사용되는 lxml이라는 모듈이 정상적으로 불러지지 않음
+    * 오류가 발생하여 프로그램 테스트 불가능
+    * pip install으로 제거했다가 설치했더니 오류 발생
+    * visual for python을 재설치해도 되지 않음
+
+***
+
+> ## 10/1
+- 파이썬에서 파싱을 하기 위한 모듈인 lxml 설치를 위해 검색을 함
+    * 여러 방법을 시도하다가 결국 lxml whl 파일을 직접 다운로드 받아 pip으로 설치함
+- 데이터를 1시간 간격으로 수집하기 위해서 서버가 있어야함
+    * 그러기 위해서 django를 사용하기로 함
+    * dJango 설치 및 기본적인 사용방법 숙지
+- json 파일 입출력 및 문법 관련 오류로 시간을 상당히 많이 잡아먹음
+    * graph api를 통해서 얻어온 데이터를 저장한 json 파일을 열려고 하면 초기화됨
+    * 예전부터 있던 오류라 이번에 작정하고 해결하려고 함
+    * 혹시 저장할 때 close를 하지 않아 생긴 문제일 수도 있다고 생각
+    * 파일 입출력을 할 때에는 with 키워드를 사용해 자동으로 파일 객체를 close 하도록 함
+    * facebook graph api에서는 한 번에 여러 개의 아이디를 요청할 때 갯수에 제한이 있는데 그 때문에 여러 번 나눠서 request를 해야함
+    * 그래서 여러 개의 json 객체를 이어붙어야 함
+    * 여러 시행착오 끝에 아래와 같은 로직을 통해 json 파일 생성
+    * json 파싱으로 message를 얻는 것은 어렵지 않았음
+```
+with open(args.api_json_file_name, "a") as json_file:
+            json_data = None
+            json_file.seek(0)
+            json_file.truncate()
+            json_file.write('[')
+
+            for row, i in zip(reader, range(1, 801)):
+                id_list.append(row[3])
+
+                if i % 50 == 0:
+                    req = create_request(crawl_config["access_token"], id_list)
+                    json.dump(render_to_json(req), json_file)
+
+                    if i == 800:
+                        continue
+
+                    json_file.write(',')
+
+                    # get_keyword(json_data, category_list[(i - 1) / 100])
+
+                    id_list = []
+
+        with open(args.api_json_file_name, "rb+") as json_file:
+            json_file.seek(-1, os.SEEK_END)
+            if json_file.read() == ',':
+                json_file.seek(-1, os.SEEK_END)
+                json_file.truncate()
+
+            json_file.write(']')
+```
+
+> ## 10/2
+- 
