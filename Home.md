@@ -483,6 +483,9 @@ _csv.Error: new-line character seen in unquoted field - do you need to open the 
     * 파일 입출력을 할 때에는 with 키워드를 사용해 자동으로 파일 객체를 close 하도록 함
     * facebook graph api에서는 한 번에 여러 개의 아이디를 요청할 때 갯수에 제한이 있는데 그 때문에 여러 번 나눠서 request를 해야함
     * 그래서 여러 개의 json 객체를 이어붙어야 함
+
+> ## 10/2
+- json 객체를 이어붙이는데 오류가 발생
     * 여러 시행착오 끝에 아래와 같은 로직을 통해 json 파일 생성
     * json 파싱으로 message를 얻는 것은 어렵지 않았음
 ```
@@ -491,31 +494,36 @@ with open(args.api_json_file_name, "a") as json_file:
             json_file.seek(0)
             json_file.truncate()
             json_file.write('[')
-
             for row, i in zip(reader, range(1, 801)):
                 id_list.append(row[3])
-
                 if i % 50 == 0:
                     req = create_request(crawl_config["access_token"], id_list)
                     json.dump(render_to_json(req), json_file)
-
                     if i == 800:
                         continue
-
                     json_file.write(',')
-
-                    # get_keyword(json_data, category_list[(i - 1) / 100])
-
                     id_list = []
-
         with open(args.api_json_file_name, "rb+") as json_file:
             json_file.seek(-1, os.SEEK_END)
             if json_file.read() == ',':
                 json_file.seek(-1, os.SEEK_END)
                 json_file.truncate()
-
             json_file.write(']')
 ```
-
-> ## 10/2
-- 
+- 하루 전까지만 해도 정상적으로 실행되던 Hannanum.nouns에서 오류 발생
+    * 원인을 알아내려고 했지만 에러 메시지도 자바 내부에서 발생한 것이고 document도 부족해 포기
+    * 대신 대안을 찾기로 함
+    * 형태소 분석기에는 Hannanum 말고도 Twitter, Komoran 등이 있음
+```
+# h = Hannanum()
+# nouns = h.nouns(" ".join(text_list))
+k = Komoran()
+nouns = k.nouns(" ".join(text_list))
+```
+- socialbakers를 파싱하는 스크립트를 실행했을 떄 같은 내용이 반복되는 것을 발견
+    * 로직 상 csv 파일에 write를 할 때 기존에 것들까지 한꺼번에 해서 누적이 되고 있었음
+    * 수정 완료
+- graph api를 이용하여 데이터를 얻어오는데 오류가 발생
+    * 직접 링크를 통해 확인해보니 페이지 아이디가 변경되었기 때문
+    * 직접 csv 파일에서 해당 부분을 수정하려고 했지만 오류가 발생
+    * 원인은 모르겠음
