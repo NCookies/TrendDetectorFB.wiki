@@ -551,3 +551,19 @@ nouns = k.nouns(" ".join(text_list))
     * [periodically]
         * [http://celery.readthedocs.io/en/latest/userguide/periodic-tasks.html](http://celery.readthedocs.io/en/latest/userguide/periodic-tasks.html)
         * [https://github.com/hzdg/django-periodically](https://github.com/hzdg/django-periodically)
+- socialbakers 크롤링 데이터 업데이트 및 로직 오류 수정
+    * 기존에 테스트용으로 카테고리 하나만 파싱했던 것을 8개 전체를 함
+    * graph api를 이용하여 데이터를 얻어오는데 오류 발생 => 예외처리를 통해 건너뜀, 생략되는 데이터를 최대한 줄이기 위해 기존의 아이디를 한 번에 50개씩 요청하던 것을 10개로 줄임
+    * 무엇이 원인인지는 모르겠지만 api json 데이터를 파싱하는데 일부 데이터만 적용됨
+    * 디버깅해보니 800번을 반복하는 루프에서 데이터를 얻어오는 것은 50 ~ 60번 뿐임
+    * 해당 오류
+```
+Traceback (most recent call last):
+  File "C:/Users/SeungWoo_2/Desktop/AnalysisTrend/TrendDetection/get_data/get_keyword.py", line 90, in <module>
+    main()
+  File "C:/Users/SeungWoo_2/Desktop/AnalysisTrend/TrendDetection/get_data/get_keyword.py", line 83, in main
+    message = parse_page("rank_pages.csv", "api_data.json", 10)
+  File "C:/Users/SeungWoo_2/Desktop/AnalysisTrend/TrendDetection/get_data/get_keyword.py", line 31, in parse_page
+    message.append(unicode(basic["message"]))
+KeyError: 'message'
+```
