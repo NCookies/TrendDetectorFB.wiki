@@ -542,7 +542,6 @@ ln -s /usr/local/jython-2.7.0/bin /usr/bin
 ```
     * 하지만 runserver를 하려고 하니 오류가 뜨면서 제대로 되지 않음
     * [참고링크]
-```
 <설치>
 [https://community.webfaction.com/questions/19706/django-app-tomcat](https://community.webfaction.com/questions/19706/django-app-tomcat)
 [http://stackoverflow.com/questions/3162764/deploying-with-django-jython-and-tomcat](http://stackoverflow.com/questions/3162764/deploying-with-django-jython-and-tomcat)
@@ -553,4 +552,3 @@ ln -s /usr/local/jython-2.7.0/bin /usr/bin
 <periodically>
 [http://celery.readthedocs.io/en/latest/userguide/periodic-tasks.html](http://celery.readthedocs.io/en/latest/userguide/periodic-tasks.html)
 [https://github.com/hzdg/django-periodically](https://github.com/hzdg/django-periodically)
-```
