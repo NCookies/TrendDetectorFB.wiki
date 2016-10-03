@@ -529,3 +529,28 @@ nouns = k.nouns(" ".join(text_list))
     * 직접 링크를 통해 확인해보니 페이지 아이디가 변경되었기 때문
     * 직접 csv 파일에서 해당 부분을 수정하려고 했지만 오류가 발생
     * 원인은 모르겠음
+
+> ## 10/3
+- putty로 서버에 원격 접속해 jython 환경 설정 및 django 설치
+    * Tomcat 서버 위에서 프로그램을 돌리기 위해서는 jython-django를 사용해야 함
+    * jython이란 JAVA 라이브러리와 호환이 되는 파이썬이라고 생각하면 됨
+    * jython은 wget 명령어를 이용하여 다운받았으며  /usr/local/jython-2.7.0 에 설치
+    * 처음에 pip을 통해 django를 받았지만 기본적으로 jython이 아닌 python에 적용되기 때문에 git에서 직접 받아 jython setup.py로 설치함
+    * 환경변수 설정이 잘 되지 않아 심벌링 링크를 만듦
+```
+ln -s /usr/local/jython-2.7.0/bin /usr/bin
+```
+    * 하지만 runserver를 하려고 하니 오류가 뜨면서 제대로 되지 않음
+    * [참고링크]
+```
+<설치>
+[https://community.webfaction.com/questions/19706/django-app-tomcat](https://community.webfaction.com/questions/19706/django-app-tomcat)
+[http://stackoverflow.com/questions/3162764/deploying-with-django-jython-and-tomcat](http://stackoverflow.com/questions/3162764/deploying-with-django-jython-and-tomcat)
+[http://blog.babukuma.com/2010/02/django-django-tomcat.html](http://blog.babukuma.com/2010/02/django-django-tomcat.html)
+[https://wiki.python.org/jython/DjangoOnJython](https://wiki.python.org/jython/DjangoOnJython)
+<사용방법>
+[http://pythonstudy.xyz/python/article/304-Django-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8](http://pythonstudy.xyz/python/article/304-Django-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8)
+<periodically>
+[http://celery.readthedocs.io/en/latest/userguide/periodic-tasks.html](http://celery.readthedocs.io/en/latest/userguide/periodic-tasks.html)
+[https://github.com/hzdg/django-periodically](https://github.com/hzdg/django-periodically)
+```
