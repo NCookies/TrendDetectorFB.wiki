@@ -595,3 +595,28 @@ KeyError: 'message'
     * 페이스북 외에도 다른 SNS에도 적용
 - 원격 데스크톱 연결
     * 아이피 입력 후 서버에 올리면 됨
+
+***
+
+> ## 10/5, 10/6
+- jython 위에서 django 를 설치하는데 계속된 오류
+- 도저히 해결이 되지 않아 알고리즘 문제를 풀었음
+
+***
+
+> ## 10/7
+- django를 jython 위에서 run 성공
+    * 막혔던 오류들은 sqlite3 모듈이 없어서 발생했던 것이었음
+        * settings.py 에서 DATABASE 설정에서 오류 발생
+        * 설정되어 있는 DB가 존재하지 않기에 정상적으로 작동하지 않음
+        * DB를 사용할 예정은 없기 때문에 관련 설정은 모두 주석 처리
+    * 기존에 설치 방법에는 문제가 없었음
+- django on jython 설치 및 사용방법
+    * jython 설치 (http://www.jython.org/downloads.html)[http://www.jython.org/downloads.html]
+    * 환경변수 추가
+    * django를 git에서 직접 받아서 `jython setup.py install' 로 설치(pip으로 하면 python에 설치됨)
+    * 마찬가지로 django-jython을 git에서 clone 하여 `jython setup.py install` 로 설치
+    * django 프로젝트 생성 `django-admin.py startproject [project_name]`
+    * `django-admin.py` 는 `jython/bin` 에 있음
+    * (http://pythonstudy.xyz/python/article/305-Django-App)[http://pythonstudy.xyz/python/article/305-Django-App] 참고
+        * urls.py 에서 url을 설정할 때 `url(r'^$', 'home.views.index')`와 같이 해야 함
