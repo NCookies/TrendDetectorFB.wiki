@@ -549,7 +549,6 @@ nouns = k.nouns(" ".join(text_list))
     * [사용방법]
         * [http://pythonstudy.xyz/python/article/304-Django-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8](http://pythonstudy.xyz/python/article/304-Django-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8)
     * [periodically]
-        * [http://celery.readthedocs.io/en/latest/userguide/periodic-tasks.html](http://celery.readthedocs.io/en/latest/userguide/periodic-tasks.html)
         * [https://github.com/hzdg/django-periodically](https://github.com/hzdg/django-periodically)
 - socialbakers 크롤링 데이터 업데이트 및 로직 오류 수정
     * 기존에 테스트용으로 카테고리 하나만 파싱했던 것을 8개 전체를 함
