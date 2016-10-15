@@ -619,3 +619,16 @@ KeyError: 'message'
     * `django-admin.py` 는 `jython/bin` 에 있음
     * [http://pythonstudy.xyz/python/article/305-Django-App](http://pythonstudy.xyz/python/article/305-Django-App) 참고
         * urls.py 에서 url을 설정할 때 `url(r'^$', 'home.views.index')`와 같이 해야 함
+
+> ## 10/15
+- 데이터를 일정 간격으로 수집하기 위해서는 서버를 사용해야 함
+    * 그래서 django도 설치하고 jython 위에서 돌리려고 고생함
+    * 그런데 정작 일정 시간마다 행동을 하는데서 차질이 생김
+    * 원래는 django-periodically라는 모듈을 사용하려고 django 버전도 낮추고 별 고생을 다 했었음 => 그런데 안 됨
+    * 그래서 이번에는 background-task 라는 모듈을 사용함 => 이것도 안 됨
+    * django-cron이라는 모듈을 사용함 => 일단 document를 보고 따라하기는 했는데 제대로 되지 않음, 일단 코드를 작성하기는 했는데 실행시키는 command를 정확히 모르겠음, 아무거나 입력하면 어떤 output도 나오지 않음
+- trend_analyze_many.py를 다시 봤는데 수집한 데이터가 여러 개여도 상관 없음
+    * 한 파일에 넣어도 문제 없지만 포맷을 맞춰야 함
+    * [수집 시각], [시간 간격], [카운트], [태그 또는 단어]
+    * 예) 20140824000000, 3600(1시간), 27, #scouts
+    * 현재 구상으로는 수집한 데이터들 중 상위 5 ~ 10개의 데이터를 이용하는 것임
