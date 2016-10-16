@@ -643,6 +643,12 @@ KeyError: 'message'
     * 하지만 리눅스 자체에서 crontab 이라는 프로세스를 스케줄링 할 수 있는 명령어가 있음
     * `crontab -e` 를 이용하여 스크립트를 등록할 수 있음
     * 실행할 명령어 앞에 `*/1 * * * *'라고 하면 1분마다 실행하라는 의미
-    * `* 1 * * * python collect_data.py -t date +%s` : 매시마다 해당하는 명령어를 실행함
-    * date +%s 는 현재 시간을 unix timestamp로 나타낸 것인데 이는 트렌드 분석 예제에서 저것과 같은 포맷을 사용했기 때문
-    * 앞으로는 개고생하지 말고 사전조사를 철저히 하자
+    * `* 1 * * * python collect_data.py -t date +%Y%M%d%H000000` : 매시마다 해당하는 명령어를 실행함
+    * `date +%Y%M%d%H000000` 는 현재 시간을 unix timestamp로 나타낸 것인데 이는 트렌드 분석 예제에서 저것과 같은 포맷을 사용했기 때문
+    * 파이썬 내에서는
+```
+import time
+time_format = time.strftime("%Y%m%d%H000000")
+```
+같이 표현할 수 있음
+- 앞으로는 개고생하지 말고 사전조사를 철저히 하자
