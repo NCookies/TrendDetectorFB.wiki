@@ -663,3 +663,4 @@ echo $JYTHON_HOME
 unset $JYTHON_HOME
 echo $JYTHON_HOME
 ```
+- `~/.bash_profile` 에 JYTHON_HOME 설정
