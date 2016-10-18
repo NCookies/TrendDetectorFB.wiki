@@ -652,3 +652,14 @@ time_format = time.strftime("%Y%m%d%H000000")
 ```
 같이 표현할 수 있음
 - 앞으로는 개고생하지 말고 사전조사를 철저히 하자
+
+***
+
+> ## 10/17
+- jython virtualenv 사용시 에러 발생
+    * 다음과 같은 코드를 이용하여 해결 가능
+```
+echo $JYTHON_HOME
+unset $JYTHON_HOME
+echo $JYTHON_HOME
+```
