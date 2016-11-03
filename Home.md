@@ -673,3 +673,19 @@ echo $JYTHON_HOME
     * 오류 발생 : 경로 설정 문제 및 인자 전달에서 문제가 일어남
     * 설정 파일과 로직에서 오류가 발생하는 것 같음
     * 오늘은 졸리니까 일단 내일 하자
+
+***
+
+> ## 10/30
+- crontab 문제 완전하게 해결
+    * crontab -e 가 아니라 /etc/crontab 에 등록하니 정상적으로 실행됨8
+    * 선생님의 crontab 등록 내용도 여기 있었음
+    * 아마 환경변수 설정 문제인 듯 함
+```
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+```
+    * root 권한을 주고 python으로 스크립트를 실행함
+```
+1 * * * *       root    python /home/codezero/collect_server/TrendDetectorFB/collect_data.py -c /home/codezero/collect_server/TrendDetectorFB/config.cfg >> /home/codezero/collect_server/TrendDetectorFB/log/collect_data.log 2>&1
+```
