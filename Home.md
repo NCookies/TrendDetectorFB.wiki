@@ -682,10 +682,41 @@ echo $JYTHON_HOME
     * 선생님의 crontab 등록 내용도 여기 있었음
     * 아마 환경변수 설정 문제인 듯 함
 ```
-SHELL=/bin/sh
+SHELL=/bin/sh  
 PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
-```
-    * root 권한을 주고 python으로 스크립트를 실행함
+```  
+- root 권한을 주고 python으로 스크립트를 실행함  
+    * 2>&1 은 에러 내용도 파일에 저장하는 연산자임
 ```
 1 * * * *       root    python /home/codezero/collect_server/TrendDetectorFB/collect_data.py -c /home/codezero/collect_server/TrendDetectorFB/config.cfg >> /home/codezero/collect_server/TrendDetectorFB/log/collect_data.log 2>&1
 ```
+
+> ## 10/31
+- `trend_many_analyze.py` 를 실행하는데 오류가 발생함
+    * 오류를 아무리 검색해봐도 원하는 해결방법을 찾지 못함
+    * csv 파일을 내가 만든게 아니라 원래 있던 example.csv로 테스트 해봤더니 잘 됨
+    * 스크립트의 문제가 아님
+    * csv 파일 내용을 비교해보니 내가 만든 데이터 셋의 시간에 `00`이 더 붙어있었음
+    * 수정하고 잘 됨
+    * 다행히 데이터가 여러 개여도 rebin, analyze, plot 하는데 문제 없음
+    * 다만 plot을 할 때 warning이 뜨는데 무시하고 기다리면 됨
+- 데이터 셋에서 원하는 키워드의 데이터만 빼오는 `choose_data.py` 스크립트 작성
+- 데이터를 분석하고 plot 하여 그래프를 업데이트하는 쉘 스크립트 작성
+    * crontab에 등록하여 하루마다 업데이트 됨
+```
+11 0 * * *      root    sh /home/codezero/collect_server/TrendDetectorFB/detect.sh >> /home/codezero/collect_server/TrendDetectorFB/log/analyze_data.log 2>&1
+```
+- 데이터 셋을 백업하고 7일 이상 지난 것들은 삭제하는 쉘 스크립트 작성
+    * crontab에 등록하여 하루마다 실행 됨
+```
+21 0 * * *      root    sh /home/codezero/collect_server/TrendDetectorFB/backup.sh >> /home/codezero/collect_server/TrendDetectorFB/log/backup_data.log 2>&1
+```
+
+***
+
+> ## 11/1
+- 논문 초록 작성 시작
+    * 이전까지는 구상만 하고 구체적인 생각이 나지 않았음
+    * 노창배 선생님께 조언을 받아 2시간만에 abstract 완성
+    * 결과값의 예시로는 "대한민국"을 들어 plot한 png 파일을 가져옴
+    * 초록 제출 완료
